@@ -1,0 +1,20 @@
+# Your own copy of the game, and everything made from it. None of it is ours to publish.
+/game/
+/work/
+/src/recomp/
+/build/
+/builds/
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.[iI][sS][oO]
+*.[pP][kK][rR]
+*.[rR][pP][lL]
+*.[sS][dD]3
+*.[dD][aA][tT]
+*.[dD][fF][xX]
+*.[vV][dD]3
+*.obj
+*.o
+*.pdb
+__pycache__/
+*.pyc
