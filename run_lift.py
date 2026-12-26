@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lift game/WDWRacing.exe (work/wdwracing.functions.json) to C in src/recomp/gen/.
+"""Lift the verified executable to C in the external wdwracing-work/gen folder.
 
 One module: WDWRacing.exe (base 0x00400000). winplay.dll, the film player, and
 Windows' own DLLs run as themselves. The loop is pcrecomp's shared
@@ -21,7 +21,10 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PCR = os.environ.get('PCRECOMP', os.path.join(HERE, '..', 'pcrecomp'))
+sys.path.insert(0, os.path.join(HERE, 'tools'))
+import wdw_inputs as wi  # noqa: E402
+
+PCR = str(wi.PCR)
 if not os.path.exists(os.path.join(PCR, 'tools', 'lift', 'drive32.py')):
     sys.exit('pcrecomp not found at %s, or too old (no tools/lift/drive32.py):\n'
              '  git clone https://github.com/sp00nznet/pcrecomp %s\n'
@@ -29,8 +32,8 @@ if not os.path.exists(os.path.join(PCR, 'tools', 'lift', 'drive32.py')):
 sys.path[:0] = [os.path.join(PCR, 'tools', 'lift'), os.path.join(PCR, 'tools', 'pe')]
 from drive32 import lift_image  # noqa: E402
 
-WORK = os.path.join(HERE, 'work')
-OUT = os.path.join(HERE, 'src', 'recomp', 'gen')
+WORK = str(wi.WORK)
+OUT = str(wi.GEN)
 NAME = 'wdwracing'
 SHA256 = '78a17285cdd52453e584ba48991f9c9062fde3af39a23639e3d6ca5dcb21e458'   # UK, 2000-11-10
 
@@ -44,7 +47,7 @@ def put(path, text):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--exe', default=os.path.join(HERE, 'game', 'WDWRacing.exe'))
+    ap.add_argument('--exe', default=str(wi.EXE))
     ap.add_argument('--any-build', action='store_true', help='lift an executable this was not tested with')
     a = ap.parse_args()
     t0 = time.time()
@@ -53,9 +56,10 @@ def main():
         sys.exit('no %s: copy your own game folder to game/ (docs/building.md)' % a.exe)
     if hashlib.sha256(open(a.exe, 'rb').read()).hexdigest() != SHA256 and not a.any_build:
         sys.exit('%s is not the UK build of 2000-11-10 (docs/building.md). --any-build lifts it anyway.' % a.exe)
-    if not os.path.exists(cat):
-        sys.exit('no catalog: run `python tools/catalog.py` first')
-    os.makedirs(OUT, exist_ok=True)
+    wi.require_catalog(a.exe)
+    wi.generated_dir(WORK)
+    wi.check_destination(a.exe)
+    wi.GEN.mkdir(parents=True, exist_ok=True)
     st, entries = lift_image(a.exe, cat, os.path.join(OUT, NAME))
     with open(os.path.join(WORK, NAME + '.lift_stats.json'), 'w') as f:
         json.dump(st, f, indent=1)
@@ -71,8 +75,13 @@ def main():
     print('  %d functions in the dispatch table, lift errors %d, unimplemented instructions %d, %.0fs'
           % (len(entries), st['errors'], sum(st['unimplemented'].values()), time.time() - t0))
     print('=' * 60)
+    if not st['errors']:
+        wi.write_receipt(wi.LIFT, wi.lift_inputs(a.exe))
     return 1 if st['errors'] else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (ValueError, OSError) as exc:
+        sys.exit('run_lift: %s' % exc)

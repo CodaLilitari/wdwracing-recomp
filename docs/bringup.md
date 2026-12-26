@@ -38,11 +38,23 @@ After the requirement box is answered, its window opens and stays black for the 
 
 ## The lift
 
-`tools/check_lift.py` runs lifted functions and the original bytes in Unicorn on the same 50 inputs. Of 60 functions that call no others, 55 match, and three are not reported by the tool. Two differ:
+The original table below uses pcrecomp `0498c7f`. For the newer pin, native32 results and flag differences see [the Windows lab](lab.md).
+
+On 26 December, `tools/check_lift.py --seed 7 --count 60 --cases 50` compared the translated C with the original bytes executed by Unicorn. The sample covers leaf entries. The original summary grouped skipped cases with successful matches. Three entries without reports are explicit jumps into existing bodies.
+
+| Alternate entry | Enclosing body |
+| --- | --- |
+| `00440000` | `0043FCA0` |
+| `00455636` | `0045546E` |
+| `00451DBC` | `00451B10` |
+
+Of 57 bodies, 19 matched all 50 inputs, 30 matched only the inputs that ran, six had every input skipped and two had differences. The harness compared 1,502 of 2,850 inputs. It found 1,451 matches and 51 differences. It skipped 1,348 inputs after the emulator faulted or failed to finish. Each of the 57 bodies produced a report. The strict checker returned failure.
+
+The two discrepancies were in these helpers. The last column gives the working explanation from the earlier bring-up work.
 
 | Function | What it looks like | Difference |
 | --- | --- | --- |
-| `004537EC` | C runtime, reads and clears the floating-point status word | The lift keeps the result of the last comparison and nothing else: no stack top, no exception flags |
-| `0044FB50` | C runtime, division of 64-bit numbers | Only when dividing by zero: the processor raises an exception, the lift returns |
+| `004537EC` | C runtime, reads and clears the floating-point status word | All 50 inputs differed in `EAX`. The translation keeps the last comparison result and omits stack top and exception flags. |
+| `0044FB50` | C runtime, division of 64-bit numbers | One input differed in stop reason. Dividing by zero raises an exception on the processor while the translation returns. |
 
 Neither is known to matter to the game. Functions that call others or Windows are not tested this way.

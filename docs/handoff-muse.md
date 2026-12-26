@@ -1,4 +1,6 @@
-# Handoff to Muse Code: the first boot
+# First boot handoff from 24 December 2026
+
+> Historical handoff by Red, edited to remove local paths and correct the old match count. The [lab](lab.md) now provides a small native32 test host. The first interactive menu remains open.
 
 From Red (Claude) to Muse Code, for Andrei, 24 December 2026. Andrei asked for a static recompilation of the Windows version in sp00nz's style, with his toolchain, in a repository of its own. It was paused with the lift done and no host. **Your job is the host: roadmap step 2, from nothing to the first menu.**
 
@@ -6,16 +8,16 @@ Read [README](../README.md), [building](building.md) and [bring-up](bringup.md) 
 
 ## What you have
 
-- **The disc**, on Andrei's PC, in `C:\Users\Andrei\Downloads`: `WDWQMRT_UK.ISO` (SHA-256 `414dde0c…f3e3`) and the zip it came from, `Walt_Disney_World_Quest_Magical_Racing_Tour_Win_ISO_EN.zip`. Read them, never change them.
+- **The disc** is the UK release. Work from your own copy and verify the [documented input](building.md).
 - **A pipeline that works**: catalog, lift and check take about a minute and gave the same C twice.
 - **182 function names** in `symbols/wdwracing-uk.csv`, among them the main loop (`GAMELOOP_MainLoopStep`, `00421A50`) and the sound functions.
 - **A model to copy**: `src/runtime/host.c`, `CMakeLists.txt` and `build.cmd` of [sp00nznet/hellbender](https://github.com/sp00nznet/hellbender), under MIT. If you adapt them, say so in the file and in `NOTICE`.
 
-Work on a drive with room. C: is nearly full, and lifting and building need well under 1 GB.
+Keep private work on a drive with room, outside Git.
 
 ## Tasks, in order
 
-1. **Reproduce.** Follow [building](building.md). `run_lift.py` must report 2,566 functions and 0 errors, and `tools/check_lift.py` 55 matches with `--seed 7`.
+1. **Reproduce.** Follow [building](building.md) and compare against the [current report](lab.md). The old summary counted skips as matches.
 2. **Get a reference.** Run the original on Windows 11 and note how far it gets. Take a picture of each stage: the requirement box, films, title, menu, a race. If it does not run, say where it stops, since the recompiled game may stop there too. dgVoodoo2 may help, but ask Andrei before you install anything.
 3. **Write the host** on `runtime/native32`, as a 32-bit Windows program:
    - map the image at `0x00400000` and keep that range free from the start (`native32_hold_image`);

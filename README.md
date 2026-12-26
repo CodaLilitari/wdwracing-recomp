@@ -1,36 +1,40 @@
-# Walt Disney World Quest: Magical Racing Tour — Static Recompilation
+# WDWRacing · Windows recompilation lab
 
-Static recompilation of the **Windows version** of *Walt Disney World Quest: Magical Racing Tour* (Crystal Dynamics and Eidos; Windows version by LTI Gray Matter, 2000) from its shipping executable, `WDWRacing.exe`, to C. It is built with sp00nz's [pcrecomp](https://github.com/sp00nznet/pcrecomp) toolchain and follows the layout of his projects. It is our own project, not one of his.
+[Download the v0.1.0 lab](https://github.com/CodaLilitari/wdwracing-recomp/releases/download/v0.1.0/wdwracing-recomp-v0.1.0-lab.zip) · [Build guide](docs/building.md) · [Test results](docs/lab.md) · [recomp.board manifest](.recomp.json)
 
-> [!NOTE]
-> **Paused on 24 December 2026, before the first run.** The whole program is lifted and its C compiles. There is no host program yet, so nothing starts.
+This project studies the original **Windows** release of *Walt Disney World Quest: Magical Racing Tour* (Crystal Dynamics and Eidos, Windows version by LTI Gray Matter, 2000). It uses [sp00nznet's pcrecomp](https://github.com/sp00nznet/pcrecomp) to translate x86 to C from your copy of `WDWRacing.exe`. This is an independent project.
 
-## Status
+**Looking to play?** [OpenMagicalRacingTour](https://github.com/CodaLilitari/OpenMagicalRacingTour/releases/latest) builds a playable desktop version from your Dreamcast disc. This Windows lab tests translated game routines. The original Windows menu and a DirectX 7 race are still ahead.
 
-| Stage | State |
+## What works
+
+| Stage | Result on the UK build of 10 November 2000 |
 | --- | --- |
-| The build | UK disc, `WDWRacing.exe` of 10 November 2000, 454,656 bytes. Visual C++ 6, C, no RTTI, no relocations, no copy protection found in the file. `run_lift.py` refuses other builds. |
-| Function catalog | 2,566 entries, 95.4% of the code range. All 182 functions that were named before are in it. |
-| Lift | 1,494 function bodies and 1,072 alternate entries, 0 errors, 0 unimplemented instructions, 246,562 lines of C in 8 seconds |
-| Compile | All 8 files compile with `gcc -m32` |
-| Lift against an emulated CPU | 60 functions picked at random among those that call nothing: 55 match, 2 differ, 3 were not reported. Both that differ look like C runtime helpers ([bring-up](docs/bringup.md#the-lift)). |
-| Host | Not started: DirectX 7 (`IDirect3D7`), DirectInput 7, DirectSound, films through the game's `winplay.dll` |
-| The original, for comparison | Opens its window under Wine and stays black there ([bring-up](docs/bringup.md#the-original-under-wine)) |
+| [Disc inspection](tools/uk_media.py) | 179 files, 5 archives, 5 movie headers and 18 sound banks. No installation required. |
+| Catalog | 2,566 entries spanning 95.4% of the code range. Includes all 182 previously named functions. |
+| Translation | 1,494 bodies and 1,072 alternate entries. All eight C units compile. |
+| [Native Windows host](src/lab_host.c) | 180 calls across 15 named routines and 528 passing assertions. No game startup code runs. |
+| [Game-specific CPU comparison](docs/lab.md) | 197 of 216 strict matches, zero skips, all 384 selected outputs agree on each side. |
+| [Seed-7 comparison](docs/lab.md) | 1,450 inputs matched, 52 differed, 1,348 skipped. 19 of 57 tested bodies passed every case. |
+| [Earlier run of the original](docs/bringup.md#the-original-under-wine) | A black window under Wine. No reference race was obtained. |
 
-## Where to go from here
+After [preparing the toolkit and compiler](docs/building.md), run this from the extracted lab or checkout on Windows.
 
-- [docs/building.md](docs/building.md): from your own disc to the lifted C
-- [docs/bringup.md](docs/bringup.md): what the program wants before it starts, and the walls found so far
-- [docs/handoff-muse.md](docs/handoff-muse.md): the next piece of work, written for Muse Code
-- [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md)
+```powershell
+python -B tools/run_lab.py "D:\Games\WDWRacing\WDWRacing.exe" "D:\WDW-lab" --toolkit "D:\tools\pcrecomp" --native-only
+```
 
-## The other project
+Omit `--native-only` to include the two strict comparisons. Both currently return failure. The [results](docs/lab.md) distinguish CPU state differences from output values and untested cases. Each run gets a new private work folder. The lab ZIP includes reference reports without game data.
 
-[OpenMagicalRacingTour](https://github.com/CodaLilitari/OpenMagicalRacingTour) works on the same game from its Dreamcast version and aims for a full native port. This repository only covers the Windows program. The two share findings: the function names in [symbols/](symbols/wdwracing-uk.csv) come from there.
+## Development
+
+- [First boot](docs/bringup.md) and the [original handoff](docs/handoff-muse.md)
+- [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
+- [Function and data labels](symbols/wdwracing-uk.csv) shared with the Dreamcast project
 
 ## No game files
 
-This repository has no game files and no lifted C, because the lifted C is the game's code in another form. You need your own disc. `game/`, `work/` and `src/recomp/gen/` stay on your machine.
+This repository has no game files and no lifted C, because the lifted C is the game's code in another form. You need your own disc. Point `WDW_EXE` at a private copy. The default catalog and generated C go to `../wdwracing-work/` outside this checkout. Keep all three private.
 
 ## Credits
 

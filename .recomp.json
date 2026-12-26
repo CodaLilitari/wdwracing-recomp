@@ -1,0 +1,32 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Walt Disney World Quest: Magical Racing Tour",
+  "wikidata": "Q7963953",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "original": {
+    "region": "UK",
+    "revision": "10 November 2000",
+    "sha1": "a2dfff3c366fa409b741d6f89fdc8bba127aec7b"
+  },
+  "project": "wdwracing-recomp",
+  "status": "in-progress",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "pcrecomp",
+  "approach": "Static recompilation of the Windows x86 game using sp00nznet's pcrecomp. Compare translated routines with the original CPU code and a native 32-bit test host.",
+  "maintainers": [
+    {
+      "name": "Andrei Kiralv",
+      "link": "https://github.com/CodaLilitari"
+    }
+  ],
+  "links": [
+    {
+      "label": "Lab results",
+      "url": "https://github.com/CodaLilitari/wdwracing-recomp/blob/main/docs/lab.md"
+    }
+  ],
+  "notes": "The UK Windows lab links 2,566 catalog entries and exercises 15 named game routines in a native host. CPU comparison differences remain. The original Windows menus and DirectX races are still pending. The playable Dreamcast project is OpenMagicalRacingTour."
+}

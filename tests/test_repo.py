@@ -1,6 +1,7 @@
 """What must hold for the repository itself: no game files, no lifted C, no dead links."""
 
 import csv
+from functools import lru_cache
 import re
 import subprocess
 import unittest
@@ -10,12 +11,25 @@ ROOT = Path(__file__).resolve().parents[1]
 GAME_EXTENSIONS = {".exe", ".dll", ".iso", ".pkr", ".rpl", ".sd3", ".dat", ".dfx", ".vd3", ".zip", ".7z", ".bin"}
 
 
+@lru_cache(maxsize=1)
 def tracked():
-    listed = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True)
+    listed = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True, timeout=30)
     return listed.stdout.splitlines()
 
 
 class Repository(unittest.TestCase):
+    def test_tracker_matches_the_input(self):
+        import json
+        raw = (ROOT / ".recomp.json").read_bytes()
+        self.assertLess(len(raw), 8192)
+        manifest = json.loads(raw.decode("utf-8"))
+        self.assertEqual(manifest["$schema"], "https://recomp.fyi/schema/v1.json")
+        self.assertEqual(manifest["wikidata"], "Q7963953")
+        self.assertEqual(manifest["system"], "PC (Windows)")
+        self.assertEqual(manifest["toolchain"], "pcrecomp")
+        self.assertIn("Windows", manifest["targets"])
+        self.assertEqual(manifest["type"], "recomp")
+
     def test_no_game_files_and_no_lifted_code(self):
         self.assertTrue(tracked())
         for path in tracked():
