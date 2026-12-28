@@ -4,7 +4,7 @@
 
 This project studies the original **Windows** release of *Walt Disney World Quest: Magical Racing Tour* (Crystal Dynamics and Eidos, Windows version by LTI Gray Matter, 2000). It uses [sp00nznet's pcrecomp](https://github.com/sp00nznet/pcrecomp) to translate x86 to C from your copy of `WDWRacing.exe`. This is an independent project.
 
-**Looking to play?** [OpenMagicalRacingTour](https://github.com/CodaLilitari/OpenMagicalRacingTour/releases/latest) builds a playable desktop version from your Dreamcast disc. This Windows lab tests translated game routines. The original Windows menu and a DirectX 7 race are still ahead.
+**Looking to play?** [OpenMagicalRacingTour](https://github.com/CodaLilitari/OpenMagicalRacingTour) runs on Windows and Linux using your own **US V1.001 Dreamcast disc**. The [Windows launcher](https://github.com/CodaLilitari/OpenMagicalRacingTour/releases/latest) can build [optional HD packs](https://github.com/CodaLilitari/OpenMagicalRacingTour/blob/main/docs/hd-packs.md) locally. If you also own the UK Windows disc, you can use its higher-resolution textures.
 
 ## What works
 
