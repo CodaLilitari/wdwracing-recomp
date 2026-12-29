@@ -17,7 +17,7 @@ This project studies the original **Windows** release of *Walt Disney World Ques
 | Translation | 1,494 bodies and 1,072 alternate entries. All eight C units compile. |
 | **[The whole game](docs/host.md)** | Films, menus, park map and races run as converted C. It can be stepped frame by frame, by hand or by script. Tried under Wine only. |
 | **[Against the original program](docs/host.md#converted-against-original)** | A scripted Time Trial and the demo race, converted C and original machine code on the same host: every observation and compared picture identical. |
-| **[Against the Dreamcast version](docs/host.md#windows-against-dreamcast)** | The same drive in both: about 38,000 units driven in each, never more than 700 apart. |
+| **[Against the Dreamcast version](docs/host.md#windows-against-dreamcast)** | The same drive in both: about 38,000 units driven in each, usually within 700 of each other and at most about 1,000 apart. |
 | [Lab host](src/lab_host.c) | 180 calls across 15 named routines and 528 passing assertions. No game startup code runs. |
 | [Game-specific CPU comparison](docs/lab.md) | 197 of 216 strict matches, zero skips, all 384 selected outputs agree on each side. |
 | [Seed-7 comparison](docs/lab.md) | 1,450 inputs matched, 52 differed, 1,348 skipped. 19 of 57 tested bodies passed every case. |

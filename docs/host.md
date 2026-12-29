@@ -113,7 +113,7 @@ The same buttons at the same moments of the race clock, as Chip on Blizzard Beac
 | 792 | 20943, -15153, -4043 | 44 | 21193, -14504, -4005 | 74 | 697 |
 | 1152 | 29322, -9579, -3304 | 145 | 29587, -9788, -3325 | 125 | 338 |
 
-Both drove about 38,000 units. The Windows version is some 100 units ahead after the first second and the gap grows and shrinks from there, so the driving rules look the same and the timing is slightly different. Why has not been looked into.
+Both drove about 38,000 units. The Windows version is some 100 units ahead after the first second, and the gap grows and shrinks from there. It is widest, about 1,000 units, at clock 1122: the Dreamcast version goes at 145 there, above the usual top speed of 125, and the Windows version does not. So the driving looks the same and the timing slightly different. Why has not been looked into.
 
 ## Addresses
 

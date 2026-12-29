@@ -54,8 +54,11 @@ class Game:
             self.child.kill()
             self.child.wait(10)
         finally:
-            self.child.stdin.close()
-            self.child.stdout.close()
+            for pipe in (self.child.stdin, self.child.stdout):
+                try:
+                    pipe.close()
+                except OSError:                        # it closed first, with something still to be sent
+                    pass
             self.temp.cleanup()
 
     def ask(self, line):
