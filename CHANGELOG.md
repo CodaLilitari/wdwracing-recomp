@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- [A host for the whole game](docs/host.md): the converted program runs through films, menus and park map into races, under Wine.
+- `--agent`: the game one frame at a time, with race observations in OpenMagicalRacingTour's terms, and `tools/pc_driver.py` for scripts.
+- `--original`: the program's own machine code on the same host. `tools/compare.py original` finds no difference in the drives tried so far.
+- `tools/compare.py dreamcast`: the same drive in the Dreamcast port, side by side.
+- `tools/build_host.py`: builds with Clang and mingw-w64 on Linux. The recipe for Windows has not been tried.
+
+### Corrected
+
+- The original does run under Wine, on a desktop of 640 × 480. The black window of 24 December came from a larger one.
+
 ## v0.1.0 · 26 December 2026
 
 ### Added

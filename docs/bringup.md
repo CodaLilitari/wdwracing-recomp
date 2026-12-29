@@ -1,5 +1,7 @@
 # Bring-up notes
 
+[The host](host.md) now answers everything on this page. These notes say what was found and where.
+
 Addresses are those of `WDWRacing.exe`, UK build of 10 November 2000. Function names are in [symbols/wdwracing-uk.csv](../symbols/wdwracing-uk.csv).
 
 ## What it imports
@@ -16,6 +18,14 @@ Addresses are those of `WDWRacing.exe`, UK build of 10 November 2000. Function n
 
 ## Walls
 
+### The film player clears more than the picture
+
+`Player_BlankScreen` in `winplay.dll` clears as many rows as the desktop has into a surface of 640 × 480. On a desktop of 1024 × 768 it writes past the end and the converted program crashes. The original stays black there. On 640 × 480 both play the films.
+
+### No free texture slot when Direct3D did not start
+
+`00416290` looks for a slot marked free. If the display mode could not be changed, nothing has marked any, and it goes on with a number it never set. So a failed mode change shows up later, as a crash in texture loading.
+
 ### It hangs without a sound device
 
 `00414010` (sound start-up) creates its critical section at `00476D88` only after DirectSound has opened. `D3DSOUND_Update` (`00414D70`), called once for each pass of the main loop, enters it regardless. Under Wine without a sound device the program waits there for ever: *RtlpWaitForCriticalSection section 00476D88 wait timed out*. A host should create that critical section before the program starts, or answer `EnterCriticalSection` for it.
@@ -26,7 +36,7 @@ Addresses are those of `WDWRacing.exe`, UK build of 10 November 2000. Function n
 
 ## The original under Wine
 
-For comparison, the original was run on Linux with Wine 9.0, a virtual desktop of 1024 x 768 and software OpenGL:
+The original was run on Linux with Wine 9.0 and software OpenGL:
 
 - `D:` is a folder that holds `Setup/WDWRacing`, and is marked `cdrom` under `HKLM\Software\Wine\Drives`.
 - `WDWRacing.exe` is set to `win98` under `HKCU\Software\Wine\AppDefaults`.
@@ -34,7 +44,7 @@ For comparison, the original was run on Linux with Wine 9.0, a virtual desktop o
 - ALSA's default device is of type `null`. Without any device it hangs, as above.
 - Ubuntu's Wine aborts with *free(): invalid pointer* if `/run/user/<uid>` does not exist.
 
-After the requirement box is answered, its window opens and stays black for the 66 seconds that were watched. Whether that is a film without a clock, Direct3D under Wine or something else has not been looked at. **It has not been seen running correctly here**, so there is no reference picture yet.
+On a virtual desktop of 1024 × 768 its window stayed black for the 66 seconds that were watched on 24 December. On one of **640 × 480** it plays the logo films, the flight down Main Street, the title and its demo race. The converted program does the same.
 
 ## The lift
 

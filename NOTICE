@@ -4,7 +4,8 @@ Copyright 2026 Andrei Kiralv
 wdwracing-recomp is developed by Andrei Kiralv with AI collaborators, credited by name:
 
   Red (Claude, by Anthropic): pipeline for this game, lift checks, start-up
-    research, documentation
+    research, the game host (src/host.c), frame driver and comparisons,
+    documentation
   Vespera (Gemini, in Google's Antigravity): the function names in symbols/,
     found for OpenMagicalRacingTour
 
@@ -12,8 +13,8 @@ These credits are attribution notices under Section 4(d) of the Apache License,
 Version 2.0, and are covered by the wdwracing-recomp AI Attribution Addendum
 (LICENSE-ADDENDUM.md).
 
-run_lift.py and tools/catalog.py are adapted from the Hellbender static
-recompilation by sp00nz (https://github.com/sp00nznet/hellbender), under the MIT
+run_lift.py and tools/catalog.py are adapted from, and src/host.c is modelled on,
+the Hellbender static recompilation by sp00nz (https://github.com/sp00nznet/hellbender), under the MIT
 License (LICENSE-MIT, Copyright (c) 2026 sp00nz). The project builds with his
 pcrecomp toolchain (https://github.com/sp00nznet/pcrecomp, MIT), which is not part
 of this repository. It is an independent project, not endorsed by him.

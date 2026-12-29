@@ -1,6 +1,6 @@
 # Checking the UK PC translation
 
-The UK lab builds translated C and a native32 test host and compares game routines with the original CPU code. A host for graphics, sound, films and input remains to be written.
+The UK lab builds translated C and a native32 test host and compares game routines with the original CPU code. For the whole game, follow this page up to the lift and go on with [the host](host.md).
 
 ## Set up a private workspace
 

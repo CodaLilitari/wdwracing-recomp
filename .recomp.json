@@ -15,7 +15,7 @@
     "Windows"
   ],
   "toolchain": "pcrecomp",
-  "approach": "Static recompilation of the Windows x86 game using sp00nznet's pcrecomp. Compare translated routines with the original CPU code and a native 32-bit test host.",
+  "approach": "Static recompilation of the Windows x86 game using sp00nznet's pcrecomp, run on a native 32-bit host and compared with the original code on the same host.",
   "maintainers": [
     {
       "name": "Andrei Kiralv",
@@ -24,9 +24,13 @@
   ],
   "links": [
     {
+      "label": "The game host",
+      "url": "https://github.com/CodaLilitari/wdwracing-recomp/blob/main/docs/host.md"
+    },
+    {
       "label": "Lab results",
       "url": "https://github.com/CodaLilitari/wdwracing-recomp/blob/main/docs/lab.md"
     }
   ],
-  "notes": "The UK Windows lab links 2,566 catalog entries and exercises 15 named game routines in a native host. CPU comparison differences remain. The original Windows menus and DirectX races are still pending. The playable Dreamcast project is OpenMagicalRacingTour."
+  "notes": "The converted UK Windows program runs through films, menus and into races on a pcrecomp native32 host, tried under Wine. Scripted races match the original machine code frame by frame. Windows itself and a complete race are open. The playable Dreamcast project is OpenMagicalRacingTour."
 }
